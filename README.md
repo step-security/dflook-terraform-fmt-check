@@ -94,6 +94,12 @@ Set `OPENTOFU_VERSION` (or `OPENTOFU: true`) to use OpenTofu instead. When OpenT
 
 Whenever a version is downloaded, the archive is compared against the published `SHA256SUMS` **before it is extracted** — an archive that fails is never unpacked or executed. Both files are fetched over HTTPS from the release host, so this confirms the download arrived intact and matches the release requested. Downloads go into the runner tool cache, so a repeated version costs no network at all.
 
+## Running commands first
+
+Set the `TERRAFORM_PRE_RUN` environment variable to run shell commands after Terraform is installed and before the check. A failing command fails the step.
+
+Each command is printed to the workflow log before it runs, including any values it uses. `::add-mask::` has no effect in this script, so it cannot hide a value fetched at runtime. If the commands use secrets, start the script with `set +x`.
+
 ## Fixing what it reports
 
 The check never edits your files. To fix the reported files locally:
